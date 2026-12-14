@@ -2,7 +2,8 @@
 
 What helps or hurts sales on Olist?
 
-*Work in progress: the delivery and reviews part is complete.*
+*Work in progress: the delivery, reviews and seller acquisition channel parts 
+are complete.*
 
 ## Key findings
 1. Late orders average a 2.27 review score vs 4.29 for on-time ones.
