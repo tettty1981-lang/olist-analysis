@@ -29,3 +29,4 @@ Planned: BigQuery, Power BI.
 - Data covers 2016-2018.
 - Findings show associations, not proven causes.
 - No commission or subscription data.
+- No marketing cost data, so channel profitability is unknown.
