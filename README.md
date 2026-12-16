@@ -12,6 +12,13 @@ are complete.*
 3. The late share grows with distance: from 4.5% to 9.4%.
 4. Lead-to-deal conversion depends on the channel (p < 0.001, weak association):
    paid search 12.3% and organic search 11.8% vs social 5.6% and email 3.0% (overall 10.5%).
+5. Monthly GMV grew from R$120k (Jan 2017) to R$1.00M (Nov 2017), then stayed
+   at R$850k-990k through Aug 2018. Growth came from order volume (787 to 7,421
+   orders a month); the average order value stayed at R$125-153.
+6. Demand is concentrated: SP, RJ and MG buyers bring 63.4% of GMV. Sellers are
+   even more concentrated: SP sellers bring 64.4% of GMV against 38.3% for SP buyers.
+7. No single category exceeds 10% of GMV (health_beauty 9.3%, watches_gifts 8.9%,
+   bed_bath_table 7.7%); the top 10 categories bring 62.4%.
 ## Dashboard
 Coming soon.
 
@@ -21,6 +28,8 @@ Coming soon.
 3. Test a 2-day buffer (about 21% fewer late orders) and track sales.
 4. Flag orders at risk and inform buyers early.
 5. Fix lead source tracking ("unknown" is 1,159 of 8,000 leads), prioritise search channels and review email and social campaigns.
+6. Recruit sellers in high-demand states with few sellers (RJ, RS) to shorten
+   delivery routes, and test the effect on late deliveries.
 
 ## Data and tools
 [Brazilian E-Commerce by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
@@ -33,3 +42,6 @@ Planned: BigQuery, Power BI.
 - Findings show associations, not proven causes.
 - No commission or subscription data.
 - No marketing cost data, so channel profitability is unknown.
+- GMV excludes freight and canceled or unavailable orders.
+- Sales analysis covers Jan 2017 - Aug 2018; 2016 and Sep 2018 are nearly empty.
+- Order counts by seller state and by category overlap, so they do not add up to the total.
