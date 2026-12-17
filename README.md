@@ -19,7 +19,10 @@ analysis are complete.*
    even more concentrated: SP sellers bring 64.4% of GMV against 38.3% for SP buyers.
 7. No single category exceeds 10% of GMV (health_beauty 9.3%, watches_gifts 8.9%,
    bed_bath_table 7.7%); the top 10 categories bring 62.4%.
-8. Sales are highly concentrated: the top 10% of sellers (303 of 3,029) generate 67.4% of GMV and the top 20% generate 82.5%, while the bottom half brings only about 3.3%.
+8. Sales are highly concentrated: the top 10% of sellers (303 of 3,029) generate 67.4% of GMV
+   and the top 20% generate 82.5%, while the bottom half brings only about 3.3%.
+9. Time to close a deal depends on the channel: among channels with 50+ deals the median is 10–15 days,
+   but 30 days for social. Segment medians range from 6 to 22 days (segments with 20+ deals).
 ## Dashboard
 Coming soon.
 
@@ -28,10 +31,13 @@ Coming soon.
 2. Send sellers automatic reminders before the handover deadline.
 3. Test a 2-day buffer (about 21% fewer late orders) and track sales.
 4. Flag orders at risk and inform buyers early.
-5. Fix lead source tracking ("unknown" is 1,159 of 8,000 leads), prioritise search channels and review email and social campaigns.
+5. Fix lead source tracking ("unknown" is 1,159 of 8,000 leads),
+   prioritise search channels and review email and social campaigns.
 6. Recruit sellers in high-demand states with few sellers (RJ, RS) to shorten
    delivery routes, and test the effect on late deliveries.
-7. Set up retention for the top 10% of sellers (regular monitoring of their sales and activity) and a growth programme for mid-tier sellers to reduce dependence on the leaders.
+7. Set up retention for the top 10% of sellers (regular monitoring of their sales and activity)
+   and a growth programme for mid-tier sellers to reduce dependence on the leaders.
+8. Plan a longer follow-up for social leads and do not treat a lead as lost after the first few weeks.
 
 ## Data and tools
 [Brazilian E-Commerce by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
@@ -48,3 +54,4 @@ Planned: BigQuery, Power BI.
 - Sales analysis covers Jan 2017 - Aug 2018; 2016 and Sep 2018 are nearly empty.
 - Order counts by seller state and by category overlap, so they do not add up to the total.
 - Seller concentration shows where GMV comes from, not how much would be lost if top sellers left: some buyers might switch to other sellers.
+- Time to close is based on closed deals only, and the differences between channels and segments were not tested for statistical significance.
