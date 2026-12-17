@@ -1,11 +1,11 @@
 -- =============================================================
 -- 02_row_counts.sql
--- Перевірка повноти імпорту: кількість рядків у всіх 9 таблицях.
--- Очікувано: orders 99441, order_items 112650, payments 103886,
+-- Checking that the import is complete: number of rows in all 9 tables.
+-- Expected: orders 99441, order_items 112650, payments 103886,
 -- reviews 99224, customers 99441, sellers 3095, products 32951,
 -- geolocation 1000163, category_translation 71.
--- Результат: усі значення збігаються.
--- База: olist (SQL Server)
+-- Result: all values match.
+-- Database: olist (SQL Server)
 -- =============================================================
 
 USE olist;
