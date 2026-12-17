@@ -1,19 +1,19 @@
 -- =============================================================
 -- 03_composite_key_checks.sql
--- Перевірки перед створенням складених первинних ключів (PK, primary key)
--- для таблиць olist_order_items, olist_order_payments, olist_order_reviews.
+-- Checks before creating composite primary keys (PK) for the tables
+-- olist_order_items, olist_order_payments and olist_order_reviews.
 --
--- Навіщо: у цих таблицях order_id повторюється (одне замовлення має
--- кілька товарів, платежів або відгуків), тож ключем може бути лише
--- пара колонок. Ключ можна створити тільки тоді, коли пара унікальна.
+-- Why: in these tables order_id repeats (one order has several items,
+-- payments or reviews), so the key can only be a pair of columns.
+-- A key can be created only if the pair is unique.
 --
--- Логіка перевірки унікальності пари:
---   GROUP BY <пара колонок>  - групує рядки з однаковою парою значень
---   COUNT(*)                 - рахує рядки в кожній групі
---   HAVING COUNT(*) > 1      - залишає лише групи з повторами
---   Порожній результат = пара унікальна, ключ створювати можна.
+-- How the uniqueness of a pair is checked:
+--   GROUP BY <pair of columns>  - groups rows with the same pair of values
+--   COUNT(*)                    - counts the rows in each group
+--   HAVING COUNT(*) > 1         - keeps only the groups with repeats
+--   An empty result = the pair is unique, the key can be created.
 --
--- База: olist (SQL Server)
+-- Database: olist (SQL Server)
 -- =============================================================
 
 USE olist;
@@ -21,8 +21,8 @@ GO
 
 -- -------------------------------------------------------------
 -- 1. olist_order_items
--- Товар у замовленні визначається парою order_id + order_item_id
--- (order_item_id - порядковий номер товару в замовленні: 1, 2, 3...)
+-- An item in an order is identified by the pair order_id + order_item_id
+-- (order_item_id is the sequence number of the item in the order: 1, 2, 3...)
 -- -------------------------------------------------------------
 
 -- Результат: порожньо, пара унікальна
@@ -33,8 +33,8 @@ HAVING COUNT(*) > 1;
 
 -- -------------------------------------------------------------
 -- 2. olist_order_payments
--- Платіж визначається парою order_id + payment_sequential
--- (payment_sequential - порядковий номер платежу в замовленні)
+-- A payment is identified by the pair order_id + payment_sequential
+-- (payment_sequential is the sequence number of the payment in the order)
 -- -------------------------------------------------------------
 
 -- Результат: порожньо, пара унікальна
@@ -45,23 +45,23 @@ HAVING COUNT(*) > 1;
 
 -- -------------------------------------------------------------
 -- 3. olist_order_reviews
--- Очікувано один відгук на замовлення, але в даних є винятки,
--- тому тут три перевірки.
+-- One review per order is expected, but the data has exceptions,
+-- so there are three checks here.
 -- -------------------------------------------------------------
 
--- 3.1. Чи унікальна пара review_id + order_id
--- Результат: порожньо, пара унікальна
+-- 3.1. Is the pair review_id + order_id unique
+-- Result: empty, the pair is unique
 SELECT review_id, order_id, COUNT(*) AS cnt
 FROM olist_order_reviews
 GROUP BY review_id, order_id
 HAVING COUNT(*) > 1;
 
--- 3.2. Скільки review_id прив'язані до кількох замовлень
--- Внутрішній запит знаходить review_id, що повторюються;
--- зовнішній рахує, скільки їх. x - обов'язкове ім'я підзапиту.
--- Результат: 789
--- Ймовірна причина: одна анкета на покупку, яку система розбила
--- на кілька замовлень (різні продавці).
+-- 3.2. How many review_id values are linked to several orders
+-- The inner query finds the review_id values that repeat;
+-- the outer query counts them. x is the required alias of the subquery.
+-- Result: 789
+-- Likely reason: one survey per purchase that the system split
+-- into several orders (different sellers).
 SELECT COUNT(*) AS duplicate_review_ids
 FROM (
     SELECT review_id
@@ -70,11 +70,11 @@ FROM (
     HAVING COUNT(*) > 1
 ) x;
 
--- 3.3. Скільки замовлень мають більше одного відгуку
--- Результат: 547
--- Висновок для аналізу: для цих замовлень треба обирати один відгук
--- (наприклад, найпізніший за review_answer_timestamp), інакше вони
--- враховуватимуться в середній оцінці кілька разів.
+-- 3.3. How many orders have more than one review
+-- Result: 547
+-- Conclusion for the analysis: for these orders one review has to be
+-- chosen (for example, the latest by review_answer_timestamp),
+-- otherwise they would be counted several times in the average score.
 SELECT COUNT(*) AS orders_with_multiple_reviews
 FROM (
     SELECT order_id
@@ -85,10 +85,10 @@ FROM (
 GO
 
 -- -------------------------------------------------------------
--- Підсумок
--- Усі три пари унікальні:
+-- Summary
+-- All three pairs are unique:
 --   olist_order_items    -> order_id + order_item_id
 --   olist_order_payments -> order_id + payment_sequential
 --   olist_order_reviews  -> review_id + order_id
--- Ключі створено у файлі 04_primary_keys.sql.
+-- The keys are created in the file 04_primary_keys.sql.
 -- -------------------------------------------------------------
