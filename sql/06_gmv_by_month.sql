@@ -1,13 +1,13 @@
 -- =============================================================
 -- 06_gmv_by_month.sql
--- Питання 3: як змінювалися GMV і кількість замовлень по місяцях?
--- GMV = сума price (без freight_value) по замовленнях,
--- крім статусів canceled та unavailable.
--- Період: 2017-01 — 2018-08 (20 повних місяців). Дані 2016 року і
--- вересня 2018 майже порожні (1-290 замовлень на місяць), тому виключені.
--- Замовлення рахуємо через COUNT(DISTINCT), бо в одному замовленні
--- може бути кілька товарів.
--- База: olist (SQL Server)
+-- Question 3: how did GMV and the number of orders change month by month?
+-- GMV = sum of price (freight_value excluded) over orders with any
+-- status except canceled and unavailable.
+-- Period: 2017-01 to 2018-08 (20 full months). 2016 and September 2018
+-- are almost empty (1-290 orders a month), so they are excluded.
+-- Orders are counted with COUNT(DISTINCT) because one order
+-- can contain several items.
+-- Database: olist (SQL Server)
 -- =============================================================
 
 USE olist;
