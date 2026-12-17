@@ -40,10 +40,11 @@ Coming soon.
 8. Plan a longer follow-up for social leads and do not treat a lead as lost after the first few weeks.
 
 ## Data and tools
-[Brazilian E-Commerce by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
+- [Brazilian E-Commerce by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce): orders, sellers, delivery and reviews
+- [Marketing Funnel by Olist](https://www.kaggle.com/datasets/olistbr/marketing-funnel-olist): seller leads and closed deals
 
-SQL Server, Python (pandas, scipy, matplotlib).
-Planned: BigQuery, Power BI.
+SQL Server, BigQuery, Python (pandas, scipy, matplotlib).
+Planned: Power BI.
 
 ## Limitations
 - Data covers 2016-2018.
