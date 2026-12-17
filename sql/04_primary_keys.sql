@@ -1,18 +1,20 @@
 -- =============================================================
 -- 04_primary_keys.sql
--- Створення складених первинних ключів (PK, primary key).
--- Перевірки унікальності пар - у файлі 03_composite_key_checks.sql
--- (усі пари унікальні).
+-- Creating composite primary keys (PK).
+-- The checks that the pairs are unique are in the file
+-- 03_composite_key_checks.sql (all pairs are unique).
 --
--- Порядок для кожної таблиці:
---   1. ALTER COLUMN ... NOT NULL - заборона порожніх значень,
---      бо колонки ключа мають бути заповнені (при імпорті NULL дозволяли)
---   2. GO - відправити зміни на сервер, перш ніж створювати ключ
---      (без GO SQL Server перевіряє весь текст одразу і бачить
---      колонки ще такими, що допускають NULL)
---   3. ADD CONSTRAINT PK_... PRIMARY KEY (...) - створення ключа з двох колонок
+-- Order of steps for each table:
+--   1. ALTER COLUMN ... NOT NULL - forbid empty values,
+--      because the key columns must be filled in (NULL was allowed
+--      during the import)
+--   2. GO - send the changes to the server before creating the key
+--      (without GO, SQL Server checks the whole text at once and still
+--      sees the columns as nullable)
+--   3. ADD CONSTRAINT PK_... PRIMARY KEY (...) - create the key
+--      from two columns
 --
--- База: olist (SQL Server)
+-- Database: olist (SQL Server)
 -- =============================================================
 
 USE olist;
