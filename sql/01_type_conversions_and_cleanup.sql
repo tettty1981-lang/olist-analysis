@@ -1,39 +1,40 @@
 -- =============================================================
 -- 01_type_conversions_and_cleanup.sql
--- Підготовка таблиць Olist після імпорту CSV через SSMS Import Flat File.
--- База: olist (SQL Server)
+-- Preparing Olist tables after importing CSV via SSMS Import Flat File.
+-- Database: olist (SQL Server)
 -- =============================================================
 
 USE olist;
 GO
 
 -- -------------------------------------------------------------
--- 1. Перетворення дробових чисел з тексту на числові типи
--- Причина: майстер імпорту читає числа за регіональними налаштуваннями
--- Windows (українська локаль, десяткова кома) і не розпізнає значення
--- з десятковою крапкою з CSV ("Input string was not in a correct format").
--- Тому ці колонки імпортовано як nvarchar, а тут перетворено засобами
--- SQL Server, який завжди використовує крапку.
--- ALTER COLUMN працює за принципом "все або нічого": якщо хоч одне
--- значення не перетвориться, колонка залишиться без змін.
+-- 1. Converting decimal numbers from text to numeric types
+-- Reason: the import wizard reads numbers using the regional settings of
+-- Windows (Ukrainian locale, decimal comma) and does not recognise the
+-- values with a decimal point from the CSV files
+-- ("Input string was not in a correct format").
+-- So these columns were imported as nvarchar and are converted here by
+-- SQL Server, which always uses the point.
+-- ALTER COLUMN is all-or-nothing: if even one value cannot be converted,
+-- the column stays unchanged.
 -- -------------------------------------------------------------
 
--- Координати: float (дробове число з плаваючою комою)
+-- Coordinates: float (floating-point number)
 ALTER TABLE olist_geolocation ALTER COLUMN geolocation_lat float;
 ALTER TABLE olist_geolocation ALTER COLUMN geolocation_lng float;
 
--- Гроші: decimal(10,2) (точне число, 2 знаки після коми, без похибок округлення)
+-- Money: decimal(10,2) (exact number, 2 decimal places, no rounding errors)
 ALTER TABLE olist_order_items    ALTER COLUMN price         decimal(10,2);
 ALTER TABLE olist_order_items    ALTER COLUMN freight_value decimal(10,2);
 ALTER TABLE olist_order_payments ALTER COLUMN payment_value decimal(10,2);
 GO
 
 -- -------------------------------------------------------------
--- 2. Видалення рядка із заголовками в перекладі категорій
--- Причина: майстер не розпізнав рядок заголовків (усі колонки текстові)
--- і завантажив назви колонок як звичайний рядок даних.
--- LIKE '%...' враховує можливий невидимий службовий символ
--- на початку файлу.
+-- 2. Removing the header row from the category translation table
+-- Reason: the wizard did not recognise the header row (all columns are
+-- text) and loaded the column names as an ordinary data row.
+-- LIKE '%...' accounts for a possible invisible service character
+-- at the start of the file.
 -- -------------------------------------------------------------
 
 DELETE FROM product_category_name_translation
@@ -41,10 +42,10 @@ WHERE product_category_name LIKE '%product_category_name';
 GO
 
 -- -------------------------------------------------------------
--- 3. Контроль: фактичні типи перетворених колонок
--- INFORMATION_SCHEMA.COLUMNS - стандартне службове представлення
--- з описом усіх колонок бази.
--- Очікувано: float для координат, decimal для грошей.
+-- 3. Check: actual types of the converted columns
+-- INFORMATION_SCHEMA.COLUMNS is a standard system view
+-- describing all columns of the database.
+-- Expected: float for coordinates, decimal for money.
 -- -------------------------------------------------------------
 
 SELECT TABLE_NAME, COLUMN_NAME, DATA_TYPE, NUMERIC_PRECISION, NUMERIC_SCALE
