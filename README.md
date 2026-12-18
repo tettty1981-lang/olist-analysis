@@ -28,6 +28,7 @@ What helps or hurts sales on Olist?
     (Fisher's exact test, p = 0.0018, significant after a Bonferroni correction).
     GMV in the first 90 days does not differ significantly between channels (Kruskal-Wallis, p = 0.075),
     including among activated sellers only (p = 0.45). See `notebooks/03_seller_activation.ipynb`.
+    
 ## Dashboard
 Coming soon.
 
