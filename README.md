@@ -2,8 +2,7 @@
 
 What helps or hurts sales on Olist?
 
-*Work in progress: delivery, reviews, seller acquisition channels and sales
-analysis are complete.*
+*Work in progress: delivery, reviews, seller acquisition (channels, time to close, activation) and sales analysis are complete. The Power BI dashboard is next.*
 
 ## Key findings
 1. Late orders average a 2.27 review score vs 4.29 for on-time ones.
@@ -23,6 +22,12 @@ analysis are complete.*
    and the top 20% generate 82.5%, while the bottom half brings only about 3.3%.
 9. Time to close a deal depends on the channel: among channels with 50+ deals the median is 10–15 days,
    but 30 days for social. Segment medians range from 6 to 22 days (segments with 20+ deals).
+10. The share of sellers who start selling within 90 days of the deal differs between acquisition channels.
+    Of the 667 deals with a full 90-day window, 43.3% were activated (at least one order).
+    `paid_search` has the highest activation rate, 54.8% against 40.1% in all other channels
+    (Fisher's exact test, p = 0.0018, significant after a Bonferroni correction).
+    GMV in the first 90 days does not differ significantly between channels (Kruskal-Wallis, p = 0.075),
+    including among activated sellers only (p = 0.45). See `notebooks/03_seller_activation.ipynb`.
 ## Dashboard
 Coming soon.
 
@@ -38,6 +43,19 @@ Coming soon.
 7. Set up retention for the top 10% of sellers (regular monitoring of their sales and activity)
    and a growth programme for mid-tier sellers to reduce dependence on the leaders.
 8. Plan a longer follow-up for social leads and do not treat a lead as lost after the first few weeks.
+9. Treat `paid_search` as the most promising channel for recruiting active sellers,
+    but confirm it on more data: with a stricter definition (2 or more orders in 90 days)
+   the difference is no longer significant after correction.
+   Almost half of the signed sellers (322 of 667) have no orders at all in the data,
+   so consider onboarding support in the first weeks after the deal, whatever the channel.
+
+## Notebooks and SQL
+
+- [`01_delivery_reviews.ipynb`](notebooks/01_delivery_reviews.ipynb): delivery times, late orders and review scores (questions 6 and 7).
+- [`02_seller_channels.ipynb`](notebooks/02_seller_channels.ipynb): lead-to-deal conversion by channel (question 1).
+- [`03_seller_activation.ipynb`](notebooks/03_seller_activation.ipynb): seller activation and GMV in the first 90 days by channel (question 8).
+
+The charts are shown in the notebooks. SQL queries are in the [`sql/`](sql/) folder.
 
 ## Data and tools
 - [Brazilian E-Commerce by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce): orders, sellers, delivery and reviews
@@ -56,3 +74,8 @@ Planned: Power BI.
 - Order counts by seller state and by category overlap, so they do not add up to the total.
 - Seller concentration shows where GMV comes from, not how much would be lost if top sellers left: some buyers might switch to other sellers.
 - Time to close is based on closed deals only, and the differences between channels and segments were not tested for statistical significance.
+- Question 8 uses only deals with a full 90-day window (667 of 842).
+  Activation means at least one order and says nothing about seller quality.
+  The channel is missing for 165 of the 667 deals (`unknown`), small channels were merged,
+  and `paid_search` was singled out after looking at the data (a Bonferroni correction was applied).
+  The result is an association, not a cause.
