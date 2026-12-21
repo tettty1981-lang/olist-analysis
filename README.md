@@ -9,10 +9,10 @@ Eight business questions are answered with SQL Server, BigQuery, Python and a tw
 | # | Question | Short answer | Section |
 |---|----------|--------------|---------|
 | 1 | Does lead-to-deal conversion differ between channels? | Yes, but the association is weak. Search channels convert best (12%), social and email worst (6% and 3%). | [1](#1-where-sellers-come-from) |
-| 2 | How long does it take to close a deal? | Median 14 days; 30 days for social leads. | [1](#1-where-sellers-come-from) |
-| 3 | How did GMV and orders change by month? | Orders grew from 787 to 7,421 a month during 2017, then stayed on a plateau in 2018. | [2](#2-what-sells-and-who-sells-it) |
-| 4 | Which categories and states bring the most GMV? | Three buyer states bring 63% of GMV; the top seller state brings 64%; the top 10 categories bring 62%. | [2](#2-what-sells-and-who-sells-it) |
-| 5 | How much do sales depend on the largest sellers? | Top 10% of sellers bring 67% of GMV. | [2](#2-what-sells-and-who-sells-it) |
+| 2 | How long does it take to close a deal? | Median 14 days; 30 days for social leads. | [1](#1-where-sellers-come-from), [dashboard, page 2](#page-2-olist-seller-acquisition-time-to-close-question-2) |
+| 3 | How did GMV and orders change by month? | Orders grew from 787 to 7,421 a month during 2017, then stayed on a plateau in 2018. | [2](#2-what-sells-and-who-sells-it), [dashboard, page 1](#page-1-olist-sales-overview-questions-3-4-5) |
+| 4 | Which categories and states bring the most GMV? | Three buyer states bring 63% of GMV; the top seller state brings 64%; the top 10 categories bring 62%. | [2](#2-what-sells-and-who-sells-it), [dashboard, page 1](#page-1-olist-sales-overview-questions-3-4-5) |
+| 5 | How much do sales depend on the largest sellers? | Top 10% of sellers bring 67% of GMV. | [2](#2-what-sells-and-who-sells-it), [dashboard, page 1](#page-1-olist-sales-overview-questions-3-4-5) |
 | 6 | What is associated with late delivery? | Seller handover delay, distance and destination state. Weight barely matters. | [3](#3-delivery) |
 | 7 | Do review scores differ for late orders? | Yes: 2.27 vs 4.29, a large and significant difference. | [4](#4-reviews) |
 | 8 | Which channels bring sellers who start selling? | `paid_search`: 55% activated within 90 days against 40% elsewhere. GMV does not differ. | [1](#1-where-sellers-come-from) |
@@ -133,13 +133,13 @@ A two-page Power BI dashboard built on the same data (SQL Server and BigQuery ta
 
 KPI cards (total GMV, 3,029 active sellers, top 10% sellers' share 67.4%, top 3 buyer states' share 63.4%, top 10 categories' share 62.4%), monthly GMV and orders, a Pareto chart of GMV by seller decile, and the top 10 categories, buyer states and seller states. The Buyer State slicer filters the other visuals. The Pareto chart, the top 3 buyer states card and the buyer-state chart do not react to it.
 
-![Olist Sales Overview](images/olist_sales_overview.png.png)
+![Olist Sales Overview](images/olist_sales_overview.png)
 
 ### Page 2. Olist Seller Acquisition, Time to Close (question 2)
 
 Median days from first contact to a won deal: 14 (841 closed deals; one deal with a negative duration is excluded). The page shows medians by acquisition channel (channels with 15+ deals) and by business segment (segments with 20+ deals). Medians are exact.
 
-![Olist Seller Acquisition](images/olist_seller_acquisition.png.png)
+![Olist Seller Acquisition](images/olist_seller_acquisition.png)
 
 ## Data and tools
 
@@ -181,4 +181,3 @@ Median days from first contact to a won deal: 14 (841 closed deals; one deal wit
 - Seller concentration shows where GMV comes from, not how much would be lost if top sellers left.
 - Time to close is based on closed deals only, and differences between channels and segments were not tested for significance. Medians are exact (for an even number of deals, the mean of the two middle values), so they can end in .5.
 - Question 8 uses only deals with a full 90-day window (667 of 842). Activation means at least one order and says nothing about seller quality. The channel is missing for 165 of the 667 deals (`unknown`), small channels were merged, and `paid_search` was singled out after looking at the data (a Bonferroni correction was applied).
-
