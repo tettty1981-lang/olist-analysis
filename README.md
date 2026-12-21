@@ -33,11 +33,11 @@ Eight business questions are answered with SQL Server, BigQuery, Python and a tw
 
 Olist's marketing funnel has 8,000 leads and 842 closed deals, an overall conversion of 10.5%.
 
-**Question 1. Does conversion depend on the channel?** Yes, but weakly (chi-square test, p < 0.001, Cramér's V = 0.13). Paid search (12.3%) and organic search (11.8%) convert best; social (5.6%) and email (3.0%) convert worst. Leads with an unknown channel convert best of all (16.7%), which points to a tracking problem rather than a real channel.
+**Question 1. Does conversion depend on the channel?** Yes, but weakly (chi-square test, p < 0.001, Cramér's V = 0.13). Paid search (12.3%) and organic search (11.8%) convert best; social (5.6%) and email (3.0%) convert worst. Leads with an unknown channel convert best of all (16.7%), which points to a tracking problem rather than a real channel. Source: [`sql/05_funnel_bigquery.sql`](sql/05_funnel_bigquery.sql), [`notebooks/02_seller_channels.ipynb`](notebooks/02_seller_channels.ipynb).
 
 ![Lead-to-deal conversion by channel](images/conversion_by_channel.png)
 
-**Question 2. How long does it take to close a deal?** The median is 14 days (841 closed deals; one deal with a negative duration was excluded). The median is used because a few very long deals (up to 427 days) would distort the mean. Social deals are the slowest. Segment medians range from 8 to 22 days, and 10 of the 14 segments with 20+ deals close within 15 days. Differences between channels and segments were not tested for significance.
+**Question 2. How long does it take to close a deal?** The median is 14 days (841 closed deals; one deal with a negative duration was excluded). The median is used because a few very long deals (up to 427 days) would distort the mean. Social deals are the slowest. Medians by business segment (the seller's line of business, the `business_segment` field, e.g. sports_leisure or home_decor) range from 8 to 22 days, and 10 of the 14 segments with 20+ deals close within 15 days (see [`sql/09_time_to_close.sql`](sql/09_time_to_close.sql), part C) and on [dashboard page 2](#page-2-olist-seller-acquisition-time-to-close-question-2). Differences between channels and business segments were not tested for significance.
 
 | Channel | Deals | Median days | Mean days |
 |---------|------:|------------:|----------:|
@@ -49,9 +49,9 @@ Olist's marketing funnel has 8,000 leads and 842 closed deals, an overall conver
 | email | 15 | 21 | 52.2 |
 | social | 75 | 30 | 61.0 |
 
-Channels with fewer than 15 deals (`display`, `other`, `other_publicities`) are not shown. Source: `sql/09_time_to_close.sql`.
+Channels with fewer than 15 deals (`display`, `other`, `other_publicities`) are not shown. Source: [`sql/09_time_to_close.sql`](sql/09_time_to_close.sql).
 
-**Question 8. Which channels bring sellers who start selling?** A seller is "activated" if they have at least one order within 90 days after the deal. Of the 667 deals with a full 90-day window, 43.3% were activated. `paid_search` stands out: 54.8% against 40.1% in all other channels (Fisher's exact test, p = 0.0018, significant after a Bonferroni correction). With a stricter definition (2 or more orders) the difference is no longer significant after correction. GMV in the first 90 days does not differ significantly between channels (Kruskal-Wallis, p = 0.075), even among activated sellers only (p = 0.45). Channels differ in how many sellers start selling, not in how much a seller who has started brings. Almost half of the signed sellers (322 of 667) have no orders in the data at all.
+**Question 8. Which channels bring sellers who start selling?** A seller is "activated" if they have at least one order within 90 days after the deal. Of the 667 deals with a full 90-day window, 43.3% were activated. `paid_search` stands out: 54.8% against 40.1% in all other channels (Fisher's exact test, p = 0.0018, significant after a Bonferroni correction). With a stricter definition (2 or more orders) the difference is no longer significant after correction. GMV in the first 90 days does not differ significantly between channels (Kruskal-Wallis, p = 0.075), even among activated sellers only (p = 0.45). Channels differ in how many sellers start selling, not in how much a seller who has started brings. Almost half of the signed sellers (322 of 667) have no orders in the data at all. Source: [`notebooks/03_seller_activation.ipynb`](notebooks/03_seller_activation.ipynb), [`sql/10_seller_activation_data.sql`](sql/10_seller_activation_data.sql).
 
 ![Seller activation within 90 days by channel](images/activation_by_channel.png)
 
@@ -59,7 +59,7 @@ Channels with fewer than 15 deals (`display`, `other`, `other_publicities`) are 
 
 ## 2. What sells and who sells it
 
-**Question 3. How did GMV and orders change by month?** Orders grew from 787 (January 2017) to 7,421 (November 2017, the peak, GMV R$1.00M). In 2018 sales stayed on a plateau of 6.1-7.2 thousand orders a month, and June-August 2018 were lower than March-May. The average order value was stable at R$125-153. August 2018 against August 2017: orders +50%, GMV +49%. Period: 2017-01 to 2018-08, because 2016 (3 months with 2, 290 and 1 orders) and September 2018 (1 order) are almost empty. GMV is the sum of item prices without freight, excluding canceled and unavailable orders.
+**Question 3. How did GMV and orders change by month?** Orders grew from 787 (January 2017) to 7,421 (November 2017, the peak, GMV R$1.00M). In 2018 sales stayed on a plateau of 6.1-7.2 thousand orders a month, and June-August 2018 were lower than March-May. The average order value was stable at R$125-153. August 2018 against August 2017: orders +50%, GMV +49%. Period: 2017-01 to 2018-08, because 2016 (3 months with 2, 290 and 1 orders) and September 2018 (1 order) are almost empty. GMV is the sum of item prices without freight, excluding canceled and unavailable orders. Source: [`sql/06_gmv_by_month.sql`](sql/06_gmv_by_month.sql); the monthly chart is on [dashboard page 1](#page-1-olist-sales-overview-questions-3-4-5).
 
 **Question 4. Which categories and states bring the most GMV?** The top 10 categories bring 62.4% of GMV and no single category exceeds 10%. Demand is concentrated: buyers from SP (38.3%), RJ (13.4%) and MG (11.7%) bring 63.4% of GMV, although buyers are spread over 27 states. Sellers are even more concentrated: SP (64.4%), PR (9.3%), MG (7.4%), RJ (6.2%) and SC (4.6%) bring 91.9%, and sellers exist in only 22 states. About 71% of orders contain an item from an SP seller.
 
@@ -79,7 +79,7 @@ Channels with fewer than 15 deals (`display`, `other`, `other_publicities`) are 
 
 The share is calculated from the GMV of all categories (R$13,449,529.68). Orders are counted per category, so an order with items from several categories appears in each; do not sum the column.
 
-`bed_bath_table` is first by number of orders (9,394) but third by GMV; `watches_gifts` is second by GMV with only 5,599 orders (average order about R$213). Source: `sql/07_gmv_by_category_and_region.sql`.
+`bed_bath_table` is first by number of orders (9,394) but third by GMV; `watches_gifts` is second by GMV with only 5,599 orders (average order about R$213). The category, buyer-state and seller-state charts are on [dashboard page 1](#page-1-olist-sales-overview-questions-3-4-5). Source: [`sql/07_gmv_by_category_and_region.sql`](sql/07_gmv_by_category_and_region.sql).
 
 **Question 5. How much do sales depend on the largest sellers?** Strongly. The 3,029 active sellers were split into ten equal groups by GMV. The top group (about 303 sellers) brings 67.4% of GMV, the top two groups 82.5%, and the bottom five groups only about 3.3%. This shows concentration, not how much would be lost if top sellers left: some buyers might switch to other sellers.
 
@@ -96,7 +96,7 @@ The share is calculated from the GMV of all categories (R$13,449,529.68). Orders
 | 9 | 303 | 0.3% | 99.9% |
 | 10 | 302 | 0.1% | 100.0% |
 
-Source: `sql/08_seller_concentration.sql`.
+Source: [`sql/08_seller_concentration.sql`](sql/08_seller_concentration.sql).
 
 The charts for questions 3-5 are on page 1 of the [dashboard](#dashboard).
 
@@ -113,13 +113,13 @@ The charts for questions 3-5 are on page 1 of the [dashboard](#dashboard).
 
 ![Share of late orders by customer state](images/late_share_by_state.png)
 
-These are associations, not proven causes. A simulation shows that adding a 2-day buffer to the estimated date would cut late orders by about 21% (from 6.7% to 5.2%), assuming actual delivery times stay the same.
+These are associations, not proven causes. A simulation shows that adding a 2-day buffer to the estimated date would cut late orders by about 21% (from 6.7% to 5.2%), assuming actual delivery times stay the same. Source: [`notebooks/01_delivery_reviews.ipynb`](notebooks/01_delivery_reviews.ipynb).
 
 > **Next:** late deliveries are not common, but does the buyer notice them?
 
 ## 4. Reviews
 
-**Question 7. Do review scores differ for late orders?** Yes. Late orders average 2.27 against 4.29 for on-time ones. The difference is significant and large (Mann-Whitney U test, p < 0.001, rank-biserial correlation 0.64). The score drops sharply during the first week of delay (4.29 on time, 3.29 at 1-3 days, 2.10 at 4-7 days) and then levels off at about 1.7.
+**Question 7. Do review scores differ for late orders?** Yes. Late orders average 2.27 against 4.29 for on-time ones. The difference is significant and large (Mann-Whitney U test, p < 0.001, rank-biserial correlation 0.64). The score drops sharply during the first week of delay (4.29 on time, 3.29 at 1-3 days, 2.10 at 4-7 days) and then levels off at about 1.7. Source: [`notebooks/01_delivery_reviews.ipynb`](notebooks/01_delivery_reviews.ipynb).
 
 ![Average review score by days late](images/review_score_by_delay.png)
 
@@ -133,13 +133,13 @@ A two-page Power BI dashboard built on the same data (SQL Server and BigQuery ta
 
 KPI cards (total GMV, 3,029 active sellers, top 10% sellers' share 67.4%, top 3 buyer states' share 63.4%, top 10 categories' share 62.4%), monthly GMV and orders, a Pareto chart of GMV by seller decile, and the top 10 categories, buyer states and seller states. The Buyer State slicer filters the other visuals. The Pareto chart, the top 3 buyer states card and the buyer-state chart do not react to it.
 
-![Olist Sales Overview](images/olist_sales_overview.png.png)
+![Olist Sales Overview](images/olist_sales_overview.png)
 
 ### Page 2. Olist Seller Acquisition, Time to Close (question 2)
 
 Median days from first contact to a won deal: 14 (841 closed deals; one deal with a negative duration is excluded). The page shows medians by acquisition channel (channels with 15+ deals) and by business segment (segments with 20+ deals). Medians are exact.
 
-![Olist Seller Acquisition](images/olist_seller_acquisition.png.png)
+![Olist Seller Acquisition](images/olist_seller_acquisition.png)
 
 ## Data and tools
 
@@ -164,12 +164,12 @@ Median days from first contact to a won deal: 14 (841 closed deals; one deal wit
 | [`notebooks/02_seller_channels.ipynb`](notebooks/02_seller_channels.ipynb) | lead-to-deal conversion by channel | 1 |
 | [`notebooks/03_seller_activation.ipynb`](notebooks/03_seller_activation.ipynb) | seller activation and GMV in the first 90 days | 8 |
 | [`sql/`](sql/) 01-04 | data loading, type fixes, duplicate checks, primary keys | |
-| `sql/05_funnel_bigquery.sql` | funnel by channel | 1 |
-| `sql/06_gmv_by_month.sql` | GMV and orders by month | 3 |
-| `sql/07_gmv_by_category_and_region.sql` | categories, buyer states, seller states | 4 |
-| `sql/08_seller_concentration.sql` | GMV by seller decile | 5 |
-| `sql/09_time_to_close.sql` | time from first contact to deal | 2 |
-| `sql/10_seller_activation_data.sql` | data for the activation analysis | 8 |
+| [`sql/05_funnel_bigquery.sql`](sql/05_funnel_bigquery.sql) | funnel by channel | 1 |
+| [`sql/06_gmv_by_month.sql`](sql/06_gmv_by_month.sql) | GMV and orders by month | 3 |
+| [`sql/07_gmv_by_category_and_region.sql`](sql/07_gmv_by_category_and_region.sql) | categories, buyer states, seller states | 4 |
+| [`sql/08_seller_concentration.sql`](sql/08_seller_concentration.sql) | GMV by seller decile | 5 |
+| [`sql/09_time_to_close.sql`](sql/09_time_to_close.sql) | time from first contact to deal | 2 |
+| [`sql/10_seller_activation_data.sql`](sql/10_seller_activation_data.sql) | data for the activation analysis | 8 |
 
 ## Limitations
 
@@ -179,5 +179,5 @@ Median days from first contact to a won deal: 14 (841 closed deals; one deal wit
 - GMV excludes freight and canceled or unavailable orders.
 - Order counts by seller state and by category overlap (an order can have several), so they are not summed; shares are based on GMV.
 - Seller concentration shows where GMV comes from, not how much would be lost if top sellers left.
-- Time to close is based on closed deals only, and differences between channels and segments were not tested for significance. Medians are exact (for an even number of deals, the mean of the two middle values), so they can end in .5.
+- Time to close is based on closed deals only, and differences between channels and business segments were not tested for significance. Medians are exact (for an even number of deals, the mean of the two middle values), so they can end in .5.
 - Question 8 uses only deals with a full 90-day window (667 of 842). Activation means at least one order and says nothing about seller quality. The channel is missing for 165 of the 667 deals (`unknown`), small channels were merged, and `paid_search` was singled out after looking at the data (a Bonferroni correction was applied).
