@@ -21,7 +21,7 @@ What helps or hurts sales on Olist?
 8. Sales are highly concentrated: the top 10% of sellers (303 of 3,029) generate 67.4% of GMV
    and the top 20% generate 82.5%, while the bottom half brings only about 3.3%.
 9. Time to close a deal depends on the channel: among channels with 50+ deals the median is 10–15 days,
-   but 30 days for social. Segment medians range from 6 to 22 days (segments with 20+ deals).
+   but 30 days for social. Segment medians range from 8 to 22 days (segments with 20+ deals).
 10. The share of sellers who start selling within 90 days of the deal differs between acquisition channels.
     Of the 667 deals with a full 90-day window, 43.3% were activated (at least one order).
     `paid_search` has the highest activation rate, 54.8% against 40.1% in all other channels
@@ -75,6 +75,7 @@ Planned: Power BI.
 - Order counts by seller state and by category overlap, so they do not add up to the total.
 - Seller concentration shows where GMV comes from, not how much would be lost if top sellers left: some buyers might switch to other sellers.
 - Time to close is based on closed deals only, and the differences between channels and segments were not tested for statistical significance.
+  Medians are exact (for an even number of deals, the mean of the two middle values), so they can end in .5.
 - Question 8 uses only deals with a full 90-day window (667 of 842).
   Activation means at least one order and says nothing about seller quality.
   The channel is missing for 165 of the 667 deals (`unknown`), small channels were merged,
