@@ -31,7 +31,7 @@ What helps or hurts sales on Olist?
     
 ## Dashboard
 
-Two-page Power BI dashboard built on the same data. File: [`powerbi/olist_dashboard.pbix`](powerbi/olist_dashboard.pbix)
+Two-page Power BI dashboard built on the same data. 
 
 ### Page 1. Olist Sales Overview (questions 3, 4, 5)
 
