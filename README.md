@@ -37,13 +37,13 @@ Two-page Power BI dashboard built on the same data.
 
 KPI cards (total GMV, active sellers, top 10% sellers' share of GMV, top 3 buyer states' share, top 10 categories' share), monthly GMV and orders, a Pareto chart of GMV by seller decile, top 10 categories, and top 10 buyer and seller states. A slicer by buyer state recalculates the state-based visuals and cards.
 
-![Olist Sales Overview](images/olist_sales_overview.png)
+![Olist Sales Overview](images/olist_sales_overview.png.png)
 
 ### Page 2. Olist Seller Acquisition, Time to Close (question 2)
 
 Median days from first contact to a won deal: 14 (841 closed deals; 1 deal with a negative duration is excluded). The page shows medians by acquisition channel and by business segment. Medians are exact, and small groups are hidden (channels under 15 deals, segments under 20).
 
-![Olist Seller Acquisition](images/olist_seller_acquisition.png)
+![Olist Seller Acquisition](images/olist_seller_acquisition.png.png)
 
 The control numbers on the dashboard match the SQL results in `sql/`.
 
