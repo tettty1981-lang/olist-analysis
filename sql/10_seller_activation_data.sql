@@ -6,7 +6,7 @@
 -- joined in Python (pandas) by seller_id.
 -- The 90-day window is applied in Python: from won_date (inclusive)
 -- to won_date + 90 days (exclusive). Only deals with won_date <= 2018-06-03
--- have a full window, because the orders data ends on 2018-08-31.
+-- have a full window, because the orders data ends on 2018-08-29.
 -- GMV = sum of price (freight_value excluded), orders with status
 -- canceled and unavailable excluded.
 
