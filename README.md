@@ -129,6 +129,8 @@ This closes the loop: a seller is acquired through a channel, concentrates sales
 
 A two-page Power BI dashboard built on the same data (SQL Server and BigQuery tables loaded into one model, measures written in DAX). The control numbers on the dashboard match the SQL results in `sql/`. GMV is the sum of item prices, excluding canceled and unavailable orders and freight.
 
+The dashboard file (.pbix) is available on [Google Drive](https://drive.google.com/file/d/1-Hy53gJfkh852Ya2uOJU1rZZDX11UGJy/view?usp=drive_link)
+
 ### Page 1. Olist Sales Overview (questions 3, 4, 5)
 
 KPI cards (total GMV, 3,029 active sellers, top 10% sellers' share 67.4%, top 3 buyer states' share 63.4%, top 10 categories' share 62.4%), monthly GMV and orders, a Pareto chart of GMV by seller decile, and the top 10 categories, buyer states and seller states. The Buyer State slicer filters the other visuals. The Pareto chart, the top 3 buyer states card and the buyer-state chart do not react to it.
