@@ -133,15 +133,15 @@ The dashboard file (.pbix) is available on [Google Drive](https://drive.google.c
 
 ### Page 1. Olist Sales Overview (questions 3, 4, 5)
 
-KPI cards (total GMV, 3,029 active sellers, top 10% sellers' share 67.4%, top 3 buyer states' share 63.4%, top 10 categories' share 62.4%), monthly GMV and orders, a Pareto chart of GMV by seller decile, and the top 10 categories, buyer states and seller states. The Buyer State slicer filters the other visuals. The Pareto chart, the top 3 buyer states card and the buyer-state chart do not react to it.
+KPI cards (total GMV, 3,029 active sellers, top 10% sellers' share 67.4%, top 3 buyer states' share 63.4%, top 10 categories' share 62.4%), monthly GMV and orders, a Pareto chart of GMV by seller decile, and the top 10 categories, buyer states and seller states.The Buyer State slicer filters total GMV, active sellers, the top 10 categories card and chart, and the monthly chart. The other visuals always show all states.
 
-![Olist Sales Overview](images/olist_sales_overview.png.png)
+![Olist Sales Overview](images/olist_sales_overview.png)
 
 ### Page 2. Olist Seller Acquisition, Time to Close (question 2)
 
 Median days from first contact to a won deal: 14 (841 closed deals; one deal with a negative duration is excluded). The page shows medians by acquisition channel (channels with 15+ deals) and by business segment (segments with 20+ deals). Medians are exact.
 
-![Olist Seller Acquisition](images/olist_seller_acquisition.png.png)
+![Olist Seller Acquisition](images/olist_seller_acquisition.png)
 
 ## Data and tools
 
